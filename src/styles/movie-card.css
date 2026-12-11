@@ -1,0 +1,196 @@
+/* ==========================================================
+   Carte de film — façon vignette de revue
+   ========================================================== */
+
+.movie-card {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.movie-card__frame {
+  position: relative;
+}
+
+/* Cadre papier décalé derrière l'affiche, révélé au survol */
+.movie-card__frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--c-beige);
+  border-radius: 2px;
+  transform: translate(0, 0);
+  transition: transform 420ms var(--ease), background-color 420ms var(--ease);
+}
+
+.movie-card:hover .movie-card__frame::before {
+  transform: translate(10px, 10px);
+  background: var(--c-burgundy);
+}
+
+.movie-card__poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--c-beige);
+  box-shadow: var(--shadow-soft);
+  transition: transform 420ms var(--ease);
+}
+
+.movie-card__poster img {
+  transition: transform 800ms var(--ease), filter 800ms var(--ease);
+  filter: saturate(0.92);
+}
+
+.movie-card:hover .movie-card__poster {
+  transform: translate(-4px, -4px);
+}
+
+.movie-card:hover .movie-card__poster img {
+  transform: scale(1.06);
+  filter: saturate(1.05);
+}
+
+/* Numéro de sommaire en haut à gauche */
+.movie-card__index {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: 6px 10px 8px;
+  background: var(--c-paper);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-md);
+  line-height: 1;
+  color: var(--c-burgundy);
+  pointer-events: none;
+  transition: transform 420ms var(--ease);
+}
+
+.movie-card:hover .movie-card__index {
+  transform: translate(-4px, -4px);
+}
+
+.movie-card__fav {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 3;
+  transition: transform 420ms var(--ease);
+}
+
+.movie-card:hover .movie-card__fav {
+  transform: translate(-4px, -4px);
+}
+
+/* Tampon de note qui déborde de l'affiche */
+.movie-card__stamp {
+  position: absolute;
+  right: -10px;
+  bottom: -18px;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--c-wine);
+  color: var(--c-paper);
+  border: 3px solid var(--c-paper);
+  line-height: 1;
+  transform: rotate(-8deg);
+  transition: transform 420ms var(--ease-spring);
+}
+
+.movie-card:hover .movie-card__stamp {
+  transform: rotate(4deg) scale(1.06);
+}
+
+.movie-card__stamp strong {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.movie-card__stamp small {
+  font-size: 0.6rem;
+  color: var(--c-on-dark-muted);
+  margin-top: 2px;
+}
+
+.movie-card__body {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  padding-right: var(--space-6);
+}
+
+.movie-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.movie-card__genre {
+  color: var(--c-burnt);
+}
+
+.movie-card__year {
+  color: var(--c-muted);
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--c-line-strong);
+}
+
+.movie-card__title {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.movie-card__title a {
+  background-image: linear-gradient(var(--c-burgundy), var(--c-burgundy));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+.movie-card:hover .movie-card__title a {
+  color: var(--c-burgundy);
+  background-size: 100% 1px;
+}
+
+.movie-card__director {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.movie-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: start;
+  min-height: 36px;
+  margin-top: var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-burgundy);
+}
+
+.movie-card__more svg {
+  transition: transform var(--duration) var(--ease);
+}
+
+.movie-card__more:hover svg {
+  transform: translate(2px, -2px);
+}

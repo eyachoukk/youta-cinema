@@ -1,0 +1,299 @@
+/* ==========================================================
+   Catalogue, filtres, grille, favoris, 404
+   ========================================================== */
+
+/* --- Barre de filtres --- */
+.filters {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  margin-bottom: var(--space-7);
+  background: var(--c-ivory);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+}
+
+.search-bar {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.search-bar__label,
+.genre-filter__legend {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.search-bar__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar__icon {
+  position: absolute;
+  left: 0;
+  color: var(--c-burgundy);
+  pointer-events: none;
+}
+
+.search-bar input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 3rem 0 2.25rem;
+  border: none;
+  border-bottom: 2px solid var(--c-charcoal);
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-weight: 400;
+  transition: border-color var(--duration) var(--ease);
+}
+
+.search-bar input::placeholder {
+  color: var(--c-sand);
+  font-style: italic;
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-bottom-color: var(--c-burnt);
+}
+
+/* Masque la croix native des champs "search" (on a la nôtre) */
+.search-bar input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-bar__clear {
+  position: absolute;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--c-beige);
+  color: var(--c-charcoal);
+}
+
+.search-bar__clear:hover {
+  background: var(--c-sand);
+}
+
+.genre-filter {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.genre-filter__legend {
+  padding: 0;
+  margin-bottom: var(--space-3);
+}
+
+.genre-filter__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.genre-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--c-paper);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.genre-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.genre-chip:hover {
+  border-color: var(--c-burgundy);
+  color: var(--c-burgundy);
+}
+
+.genre-chip:has(input:focus-visible) {
+  outline: 2px solid var(--c-burnt);
+  outline-offset: 2px;
+}
+
+.genre-chip.is-checked {
+  background: var(--c-burgundy);
+  border-color: var(--c-burgundy);
+  color: var(--c-paper);
+}
+
+.genre-chip__count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.filters__status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--c-line-strong);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.filters__status strong {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  color: var(--c-burgundy);
+}
+
+/* --- Grille de films --- */
+.movie-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-7) var(--space-5);
+}
+
+.movie-grid__item {
+  animation: card-in 560ms var(--ease) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Composition éditoriale : une colonne sur deux légèrement décalée (grands écrans) */
+@media (min-width: 1100px) {
+  .movie-grid__item:nth-child(4n + 2),
+  .movie-grid__item:nth-child(4n + 4) {
+    transform: translateY(var(--space-6));
+  }
+
+  .movie-grid {
+    padding-bottom: var(--space-6);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* --- Page favoris --- */
+.favorites__head {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  text-align: center;
+  padding-block: var(--space-8) var(--space-7);
+  margin-bottom: var(--space-7);
+  border-bottom: 1px solid var(--c-line-strong);
+  position: relative;
+}
+
+.favorites__head .page-head__lead {
+  max-width: 48ch;
+}
+
+.favorites__title {
+  position: relative;
+  display: inline-block;
+}
+
+.favorites__count {
+  position: absolute;
+  top: -0.2em;
+  right: -1.4em;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--c-burnt);
+  color: var(--c-paper);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0;
+  transform: rotate(10deg);
+}
+
+/* --- Page 404 --- */
+.not-found {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-7);
+  min-height: calc(100vh - var(--nav-height) - 120px);
+  padding-block: var(--space-8);
+}
+
+.not-found__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: clamp(8rem, 26vw, 20rem);
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: var(--c-burgundy);
+}
+
+.not-found__reel {
+  display: grid;
+  place-items: center;
+  width: 0.72em;
+  height: 0.72em;
+  margin-inline: 0.04em;
+  border-radius: 50%;
+  background: var(--c-wine);
+  color: var(--c-burnt-soft);
+  animation: spin 14s linear infinite;
+}
+
+.not-found__text {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.not-found__title {
+  font-size: var(--fs-2xl);
+}
+
+.not-found__lead {
+  color: var(--c-ink-soft);
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-3);
+}

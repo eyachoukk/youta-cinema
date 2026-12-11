@@ -1,0 +1,71 @@
+/* ==========================================================
+   YOUTA-CINEMA — Design system
+   Une revue de cinéma : papier ivoire, encre bordeaux, accents brûlés.
+   ========================================================== */
+
+:root {
+  /* --- Couleurs : papiers --- */
+  --c-paper: #faf6ef;        /* fond principal, ivoire chaud */
+  --c-ivory: #f4eee4;        /* fond secondaire */
+  --c-beige: #e7dccb;        /* beige chaud, encadrés */
+  --c-sand: #d8c7ad;         /* beige foncé, bordures marquées */
+
+  /* --- Couleurs : encres --- */
+  --c-burgundy: #6b1e2a;     /* bordeaux profond : couleur de marque */
+  --c-burgundy-dark: #561722;
+  --c-wine: #3e0f18;         /* lie-de-vin : grands aplats sombres */
+  --c-burnt: #b5582f;        /* orange brûlé atténué : accents */
+  --c-burnt-soft: #c8693d;
+  --c-charcoal: #26201e;     /* texte principal */
+  --c-ink-soft: #5c4f49;     /* texte secondaire */
+  --c-muted: #7a6b63;        /* métadonnées */
+
+  /* --- Couleurs fonctionnelles --- */
+  --c-line: rgba(38, 32, 30, 0.14);
+  --c-line-strong: rgba(38, 32, 30, 0.32);
+  --c-error: #a3261f;
+  --c-error-bg: #f7e4df;
+  --c-success: #3f6b4a;
+  --c-on-dark: #f4eee4;
+  --c-on-dark-muted: rgba(244, 238, 228, 0.68);
+
+  /* --- Typographie --- */
+  --font-serif: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --fs-2xl: clamp(2.2rem, 1.4rem + 3.2vw, 3.75rem);
+  --fs-display: clamp(3.2rem, 1.6rem + 7vw, 8.5rem);
+
+  --tracking-caps: 0.16em;
+
+  /* --- Espacements --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  --container: 1240px;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --nav-height: 76px;
+
+  /* --- Formes, ombres, mouvements --- */
+  --radius-sm: 4px;
+  --radius: 10px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 2px rgba(62, 15, 24, 0.06), 0 8px 24px -12px rgba(62, 15, 24, 0.22);
+  --shadow-lift: 0 2px 4px rgba(62, 15, 24, 0.08), 0 24px 48px -20px rgba(62, 15, 24, 0.45);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration: 260ms;
+}
